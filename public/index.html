@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام إدارة المحل</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <!-- Login Screen -->
+    <div id="login-screen" class="login-screen">
+        <div class="login-bg-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+        <div class="login-container">
+            <div class="login-card">
+                <div class="login-header">
+                    <div class="login-icon">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <h1>نظام إدارة المحل</h1>
+                    <p>سجل دخولك للمتابعة</p>
+                </div>
+                <form id="login-form" class="login-form">
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="login-username" placeholder="اسم المستخدم" autocomplete="username"
+                            required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="login-password" placeholder="كلمة المرور"
+                            autocomplete="current-password" required>
+                    </div>
+                    <div id="login-error" class="login-error" style="display:none"></div>
+                    <button type="submit" class="btn btn-primary btn-block" id="login-btn">
+                        <span>تسجيل الدخول</span>
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="app" class="app" style="display:none">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-store"></i>
+                    <span>سيستم محل</span>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-page="dashboard">
+                    <i class="fas fa-chart-line"></i>
+                    <span>لوحة التحكم</span>
+                </a>
+                <a href="#" class="nav-item" data-page="pos">
+                    <i class="fas fa-cash-register"></i>
+                    <span>نقطة البيع</span>
+                </a>
+                <a href="#" class="nav-item" data-page="products">
+                    <i class="fas fa-boxes-stacked"></i>
+                    <span>المنتجات</span>
+                </a>
+                <a href="#" class="nav-item" data-page="categories">
+                    <i class="fas fa-tags"></i>
+                    <span>الأقسام</span>
+                </a>
+                <a href="#" class="nav-item" data-page="sales">
+                    <i class="fas fa-receipt"></i>
+                    <span>المبيعات</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-details">
+                        <span class="user-name" id="user-display-name"></span>
+                        <span class="user-role" id="user-display-role"></span>
+                    </div>
+                </div>
+                <button class="btn-logout" id="btn-logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>خروج</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Mobile Bottom Nav -->
+        <nav class="mobile-nav" id="mobile-nav">
+            <a href="#" class="mobile-nav-item active" data-page="dashboard">
+                <i class="fas fa-chart-line"></i>
+                <span>الرئيسية</span>
+            </a>
+            <a href="#" class="mobile-nav-item" data-page="pos">
+                <i class="fas fa-cash-register"></i>
+                <span>البيع</span>
+            </a>
+            <a href="#" class="mobile-nav-item" data-page="products">
+                <i class="fas fa-boxes-stacked"></i>
+                <span>المنتجات</span>
+            </a>
+            <a href="#" class="mobile-nav-item" data-page="categories">
+                <i class="fas fa-tags"></i>
+                <span>الأقسام</span>
+            </a>
+            <a href="#" class="mobile-nav-item" data-page="sales">
+                <i class="fas fa-receipt"></i>
+                <span>المبيعات</span>
+            </a>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <header class="topbar">
+                <h2 class="page-title" id="page-title">لوحة التحكم</h2>
+                <div class="topbar-actions">
+                    <span class="current-date" id="current-date"></span>
+                </div>
+            </header>
+
+            <!-- Page Content Container -->
+            <div class="page-container" id="page-container">
+
+                <!-- Dashboard Page -->
+                <div class="page active" id="page-dashboard">
+                    <div class="stats-grid">
+                        <div class="stat-card stat-blue">
+                            <div class="stat-icon"><i class="fas fa-coins"></i></div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="stat-today-revenue">0</span>
+                                <span class="stat-label">مبيعات اليوم</span>
+                            </div>
+                        </div>
+                        <div class="stat-card stat-green">
+                            <div class="stat-icon"><i class="fas fa-shopping-cart"></i></div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="stat-today-count">0</span>
+                                <span class="stat-label">عدد الفواتير اليوم</span>
+                            </div>
+                        </div>
+                        <div class="stat-card stat-purple">
+                            <div class="stat-icon"><i class="fas fa-chart-bar"></i></div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="stat-month-revenue">0</span>
+                                <span class="stat-label">مبيعات الشهر</span>
+                            </div>
+                        </div>
+                        <div class="stat-card stat-orange">
+                            <div class="stat-icon"><i class="fas fa-cubes"></i></div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="stat-products">0</span>
+                                <span class="stat-label">عدد المنتجات</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-fire"></i> الأكثر مبيعاً</h3>
+                            </div>
+                            <div class="card-body" id="top-products-list">
+                                <div class="empty-state small">لا توجد بيانات</div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-exclamation-triangle"></i> منتجات منخفضة المخزون</h3>
+                            </div>
+                            <div class="card-body" id="low-stock-list">
+                                <div class="empty-state small">لا توجد تنبيهات</div>
+                            </div>
+                        </div>
+                        <div class="card full-width">
+                            <div class="card-header">
+                                <h3><i class="fas fa-clock"></i> آخر المبيعات</h3>
+                            </div>
+                            <div class="card-body" id="recent-sales-list">
+                                <div class="empty-state small">لا توجد مبيعات</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- POS Page -->
+                <div class="page" id="page-pos">
+                    <div class="pos-layout">
+                        <div class="pos-products-section">
+                            <div class="pos-search-bar">
+                                <div class="input-group">
+                                    <i class="fas fa-search"></i>
+                                    <input type="text" id="pos-search" placeholder="بحث بالاسم أو الباركود...">
+                                </div>
+                                <div class="pos-categories" id="pos-categories">
+                                    <button class="cat-btn active" data-cat="all">الكل</button>
+                                </div>
+                            </div>
+                            <div class="pos-products-grid" id="pos-products-grid">
+                                <div class="empty-state">جاري التحميل...</div>
+                            </div>
+                        </div>
+                        <div class="pos-cart-section">
+                            <div class="cart-header">
+                                <h3><i class="fas fa-shopping-cart"></i> الفاتورة</h3>
+                                <button class="btn btn-sm btn-danger" id="cart-clear" title="مسح الكل">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                            <div class="cart-items" id="cart-items">
+                                <div class="empty-state small">
+                                    <i class="fas fa-shopping-basket"></i>
+                                    <p>أضف منتجات للفاتورة</p>
+                                </div>
+                            </div>
+                            <div class="cart-summary">
+                                <div class="cart-row">
+                                    <span>المجموع</span>
+                                    <span id="cart-subtotal">0.00</span>
+                                </div>
+                                <div class="cart-row discount-row">
+                                    <span>الخصم</span>
+                                    <input type="number" id="cart-discount" value="0" min="0" step="0.5">
+                                </div>
+                                <div class="cart-row cart-total">
+                                    <span>الإجمالي</span>
+                                    <span id="cart-total">0.00</span>
+                                </div>
+                                <div class="payment-methods">
+                                    <label class="payment-option active">
+                                        <input type="radio" name="payment" value="cash" checked>
+                                        <i class="fas fa-money-bill-wave"></i>
+                                        <span>نقدي</span>
+                                    </label>
+                                    <label class="payment-option">
+                                        <input type="radio" name="payment" value="card">
+                                        <i class="fas fa-credit-card"></i>
+                                        <span>بطاقة</span>
+                                    </label>
+                                    <label class="payment-option">
+                                        <input type="radio" name="payment" value="transfer">
+                                        <i class="fas fa-exchange-alt"></i>
+                                        <span>تحويل</span>
+                                    </label>
+                                </div>
+                                <button class="btn btn-primary btn-block btn-checkout" id="btn-checkout">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>إتمام البيع</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Products Page -->
+                <div class="page" id="page-products">
+                    <div class="page-header">
+                        <div class="page-header-actions">
+                            <div class="input-group search-input">
+                                <i class="fas fa-search"></i>
+                                <input type="text" id="products-search" placeholder="بحث عن منتج...">
+                            </div>
+                            <button class="btn btn-primary" id="btn-add-product">
+                                <i class="fas fa-plus"></i>
+                                <span>إضافة منتج</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="data-table" id="products-table">
+                            <thead>
+                                <tr>
+                                    <th>المنتج</th>
+                                    <th>القسم</th>
+                                    <th>الباركود</th>
+                                    <th>سعر البيع</th>
+                                    <th>التكلفة</th>
+                                    <th>المخزون</th>
+                                    <th>إجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="products-tbody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Categories Page -->
+                <div class="page" id="page-categories">
+                    <div class="page-header">
+                        <div class="page-header-actions">
+                            <button class="btn btn-primary" id="btn-add-category">
+                                <i class="fas fa-plus"></i>
+                                <span>إضافة قسم</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="categories-grid" id="categories-grid">
+                    </div>
+                </div>
+
+                <!-- Sales Page -->
+                <div class="page" id="page-sales">
+                    <div class="page-header">
+                        <div class="page-header-actions">
+                            <div class="input-group search-input">
+                                <i class="fas fa-calendar"></i>
+                                <input type="date" id="sales-date-from">
+                            </div>
+                            <div class="input-group search-input">
+                                <i class="fas fa-calendar"></i>
+                                <input type="date" id="sales-date-to">
+                            </div>
+                            <button class="btn btn-primary" id="btn-filter-sales">
+                                <i class="fas fa-filter"></i>
+                                <span>بحث</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="sales-summary" id="sales-summary" style="display:none">
+                        <div class="sales-summary-item">
+                            <i class="fas fa-coins"></i>
+                            <div>
+                                <span class="summary-label">إجمالي المبيعات</span>
+                                <span class="summary-value" id="sales-total-amount">0.00</span>
+                            </div>
+                        </div>
+                        <div class="sales-summary-item">
+                            <i class="fas fa-file-invoice"></i>
+                            <div>
+                                <span class="summary-label">عدد الفواتير</span>
+                                <span class="summary-value" id="sales-total-count">0</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="data-table" id="sales-table">
+                            <thead>
+                                <tr>
+                                    <th>رقم الفاتورة</th>
+                                    <th>التاريخ</th>
+                                    <th>الكاشير</th>
+                                    <th>عدد الأصناف</th>
+                                    <th>الإجمالي</th>
+                                    <th>الدفع</th>
+                                    <th>تفاصيل</th>
+                                </tr>
+                            </thead>
+                            <tbody id="sales-tbody">
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="pagination" id="sales-pagination"></div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Template -->
+    <div class="modal-overlay" id="modal-overlay" style="display:none">
+        <div class="modal" id="modal">
+            <div class="modal-header">
+                <h3 id="modal-title"></h3>
+                <button class="modal-close" id="modal-close"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body" id="modal-body"></div>
+            <div class="modal-footer" id="modal-footer"></div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="/js/app.js"></script>
+    <script src="/js/dashboard.js"></script>
+    <script src="/js/products.js"></script>
+    <script src="/js/categories.js"></script>
+    <script src="/js/pos.js"></script>
+    <script src="/js/sales.js"></script>
+</body>
+
+</html>
